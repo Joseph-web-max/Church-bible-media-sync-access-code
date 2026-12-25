@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="church-scripture-icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Church Scripture">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Church Scripture — Access codes</title>
@@ -30,12 +31,16 @@ summary{cursor:pointer;color:var(--muted)}
 #codeText{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(20px,5vw,30px);letter-spacing:.12em;font-weight:700;color:var(--accent);word-break:break-all;user-select:all;margin:8px 0}
 ol{padding-left:20px;margin:6px 0}
 @media print{body *{visibility:hidden}#codeBox,#codeBox *{visibility:visible}#codeBox{position:absolute;left:0;top:0;width:100%;border:none}}
+
+.pwa-install-btn{width:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid var(--accent-text,#5eead4);border-radius:10px;background:var(--sel,#12384a);color:var(--accent-text,#5eead4);font-weight:700;font-size:.9rem;white-space:nowrap}
+.pwa-install-btn[hidden]{display:none!important}
+.pwa-install-btn:hover{filter:brightness(1.12)}
 </style>
 </head>
 <body>
 <main>
 <div>
-  <h1>Church Scripture — Access codes</h1>
+  <h1>Church Scripture — Access codes</h1><div style="margin-top:10px"><button id="pwaInstallBtn" class="pwa-install-btn" type="button">⬇ Install app</button></div>
   <p class="help">Create your church account once, then generate an access code. Give the code only to people who run the projector or the control room. Generating a new code stops the old one from working.</p>
 </div>
 
@@ -257,5 +262,5 @@ $('copyCode').onclick = async () => {
 $('printCode').onclick = () => window.print();
 render();
 </script>
-</body>
+<script src="install.js" defer></script></body>
 </html>
